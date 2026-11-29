@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import kangal.death_recovery.menu.MenuManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -32,7 +33,23 @@ public class DeathrecoveryCommands {
                 )
         );
 
+        dispatcher.register(
+                Commands.literal("test_ui").executes(DeathrecoveryCommands::ui_test)
+        );
 
+
+    }
+
+    private static int ui_test(CommandContext<CommandSourceStack> context){
+
+        if (context.getSource().getEntity() instanceof ServerPlayer player){
+
+            MenuManager.open(player);
+            return 1;
+
+        }
+
+        return 0;
     }
 
     private static int executeDeathCountList(CommandContext<CommandSourceStack> context) {
